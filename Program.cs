@@ -12,6 +12,7 @@ class Program
             Console.WriteLine("1. Swap");
             Console.WriteLine("2. Priority queue");
             Console.WriteLine("3. Circular queue");
+            Console.WriteLine("4. Single Linked List");
             Console.Write("Your choice: ");
             string? input = Console.ReadLine();
 
@@ -94,9 +95,43 @@ class Program
                         Console.WriteLine("\nInvalid input! Enter a number!");
                     }
                 }
+                else if (userChoice == 4)
+                {
+                    Console.WriteLine("\nChoose value type:");
+                    Console.WriteLine("1. string");
+                    Console.WriteLine("2. int");
+                    Console.WriteLine("3. double");
+                    Console.Write("Your choice: ");
+
+                    string? typeChoice = Console.ReadLine();
+
+                    if (int.TryParse(typeChoice, out int choice))
+                    {
+                        if (choice == 1)
+                        {
+                            SingleLinkedList.Menu<string>.Run();
+                        }
+                        else if (choice == 2)
+                        {
+                            SingleLinkedList.Menu<int>.Run();
+                        }
+                        else if (choice == 3)
+                        {
+                            SingleLinkedList.Menu<double>.Run();
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nInvalid choice! Enter a number between 1-3!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nInvalid input! Enter a number!");
+                    }
+                }
                 else
                 {
-                    Console.WriteLine("\nInvalid choice! Enter a number between !");
+                    Console.WriteLine("\nInvalid choice! Enter a number between 0-6!");
                 }
             }
             else
