@@ -1,4 +1,4 @@
-﻿namespace MainProgram.SingleLinkedList;
+﻿namespace MainProgram.DoubleLinkedListTask;
 class Menu<T>
 {
     static T ReadValue<T>(string message)

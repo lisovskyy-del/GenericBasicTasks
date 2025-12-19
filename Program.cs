@@ -13,6 +13,9 @@ class Program
             Console.WriteLine("2. Priority queue");
             Console.WriteLine("3. Circular queue");
             Console.WriteLine("4. Single Linked List");
+            Console.WriteLine("5. Double Linked List");
+            Console.WriteLine("6. Find median");
+            Console.WriteLine("0. Exit");
             Console.Write("Your choice: ");
             string? input = Console.ReadLine();
 
@@ -109,15 +112,15 @@ class Program
                     {
                         if (choice == 1)
                         {
-                            SingleLinkedList.Menu<string>.Run();
+                            SingleLinkedListTask.Menu<string>.Run();
                         }
                         else if (choice == 2)
                         {
-                            SingleLinkedList.Menu<int>.Run();
+                            SingleLinkedListTask.Menu<int>.Run();
                         }
                         else if (choice == 3)
                         {
-                            SingleLinkedList.Menu<double>.Run();
+                            SingleLinkedListTask.Menu<double>.Run();
                         }
                         else
                         {
@@ -128,6 +131,44 @@ class Program
                     {
                         Console.WriteLine("\nInvalid input! Enter a number!");
                     }
+                }
+                else if (userChoice == 5)
+                {
+                    Console.WriteLine("\nChoose value type:");
+                    Console.WriteLine("1. string");
+                    Console.WriteLine("2. int");
+                    Console.WriteLine("3. double");
+                    Console.Write("Your choice: ");
+
+                    string? typeChoice = Console.ReadLine();
+
+                    if (int.TryParse(typeChoice, out int choice))
+                    {
+                        if (choice == 1)
+                        {
+                            DoubleLinkedListTask.Menu<string>.Run();
+                        }
+                        else if (choice == 2)
+                        {
+                            DoubleLinkedListTask.Menu<int>.Run();
+                        }
+                        else if (choice == 3)
+                        {
+                            DoubleLinkedListTask.Menu<double>.Run();
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nInvalid choice! Enter a number between 1-3!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nInvalid input! Enter a number!");
+                    }
+                }
+                else if (userChoice == 6)
+                {
+                    FindMedianTask.Menu.Run();
                 }
                 else
                 {

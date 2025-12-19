@@ -1,7 +1,7 @@
 ﻿using System.Runtime.CompilerServices;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace MainProgram.SingleLinkedList;
+namespace MainProgram.SingleLinkedListTask;
 public class LinkedList<T>
 {
     private Node<T>? _head;
@@ -66,11 +66,15 @@ public class LinkedList<T>
                 };
 
                 temp.Next = newNode;
+
+                Console.WriteLine("\nInserted.");
                 return;
             }
 
             temp = temp.Next;
         }
+
+        Console.WriteLine("\nPair not found.");
     }
     public void RemoveAtStart()
     {
@@ -80,6 +84,8 @@ public class LinkedList<T>
         }
 
         _head = _head.Next;
+
+        Console.WriteLine("\nRemoved from start.");
     }
 
     public void RemoveAtEnd()
@@ -103,6 +109,8 @@ public class LinkedList<T>
         }
 
         temp.Next = null;
+
+        Console.WriteLine("\nRemoved from end.");
     }
 
     public void RemoveBetween(T start, T end)
@@ -120,6 +128,8 @@ public class LinkedList<T>
                 Equals(temp.Next.Next.Data, end))
             {
                 temp.Next = temp.Next.Next;
+
+                Console.WriteLine("\nRemoved between.");
                 return;
             }
 
